@@ -169,41 +169,57 @@ You may now connect to the server in pgAdmin4, see the default postgres database
 
 ### Getting the production version through git
 
-- First, make sure that you have [set an access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token) over on github.
-- Clone your repo where you want it to be. I went for srv/color-conqueror -> `sudo git clone https://<YOUR_GITHUB_USERNAME>:<YOUR_TOKEN>@github.com/<YOUR_GITHUB_USERNAME>/<REPO_NAME>.git`
-- For a stable production version, please checkout on the latest tag (or a tag at least) : 
+- The repository is public, so no credentials are needed. Clone it where you want it to be. I went for `/srv/color-conqueror` -> `sudo git clone https://github.com/3h-coder/color-conqueror.git /srv/color-conqueror`
+  - Do not put an access token in the clone URL: it ends up in plain text in `.git/config`, readable by every account on the machine.
+- For a stable production version, check out the latest tag (or at least a tag).
 
 ### Environment variable setup
 
-Currently, the launch script is expected to read environment variables from `/etc/profile.d/envvars.sh`
-- Inside of the file : `export MY_ENV_VAR="some value"`
-- Make the script executable : `sudo chmod +x /etc/profile/envvars.sh`
-- At the top of the launch script (typically `launch.sh`) there should be a `source /etc/profile.d/envvars.sh`
-
-
-Do not forget to set the following environment variables :
+The app reads two environment variables:
 - **COLOR_CONQUEROR_LOGS_PATH** : Where the logs directory for the app is located on the machine (recommended path -> `/var/log/myapp/`)
-  - Do not forget that logs require write permission -> `sudo chown youruser:youruser /var/log/myapp`
+  - Do not forget that logs require write permission for the user running the app
 - **COLOR_CONQUEROR_CONFIG_PATH** : Where the json config file for the app is located on the machine (recommended path -> `/etc/myapp/config.json`)
 
-### Launching the app
+They are set in the systemd service below. If you also want them in your shell (e.g. for `server/scripts/bash/launch.sh`), add them to `/etc/profile.d/envvars.sh` with `export MY_ENV_VAR="some value"`.
+
+### Building the frontend
+
+- `cd /srv/color-conqueror/client && sudo npm ci && sudo npm run build`
+- Nginx serves the static files from `client/dist`.
+
+### Running the backend as a systemd service
+
+Running the backend as a service makes it start on boot and restart if it crashes (launching it from a desktop session stops it as soon as the session closes).
 
 - On ubuntu, you will need the python3 venv package : `sudo apt update` `sudo apt install python3.12-venv -y`
-- Create shortcuts for both launch files, located under `/server/scripts/bash` (typically launch.sh)
-  - Make sure the script is executable : `chmod +x /path/to/your/script.sh`
-  - In the desktop, create a .desktop file : `nano ~/Desktop/MyScript.desktop`
-  - Add the following contents to the file : 
-  ``` 
-    [Desktop Entry]
-    Version=1.0
-    Name=My Script
-    Comment=Runs my custom bash script
-    Exec=/path/to/your/script.sh
-    Icon=utilities-terminal
-    Terminal=true
-    Type=Application
-    Categories=Utility;
-    ```
-    - Make the desktop file executable : `chmod +x ~/Desktop/MyScript.desktop`
-    - Launch the script from the desktop :-)
+- Create the virtual environment : `cd /srv/color-conqueror && sudo python3 -m venv venv && sudo venv/bin/python -m pip install -r server/requirements.txt`
+- Create `/etc/systemd/system/color-conqueror.service` :
+  ```
+  [Unit]
+  Description=Color Conqueror backend (Flask-SocketIO)
+  After=network.target redis-server.service postgresql.service
+  Wants=redis-server.service postgresql.service
 
+  [Service]
+  WorkingDirectory=/srv/color-conqueror/server
+  Environment=COLOR_CONQUEROR_LOGS_PATH=/var/log/myapp/
+  Environment=COLOR_CONQUEROR_CONFIG_PATH=/etc/myapp/config.json
+  ExecStart=/srv/color-conqueror/venv/bin/python main.py port=5000
+  Restart=on-failure
+  RestartSec=5
+
+  [Install]
+  WantedBy=multi-user.target
+  ```
+- Enable and start it : `sudo systemctl daemon-reload && sudo systemctl enable --now color-conqueror`
+- Check it : `sudo systemctl status color-conqueror`, logs with `sudo journalctl -u color-conqueror -f`
+
+### Deploying an update
+
+```
+cd /srv/color-conqueror
+sudo git pull
+sudo venv/bin/python -m pip install -r server/requirements.txt
+cd client && sudo npm ci && sudo npm run build
+sudo systemctl restart color-conqueror
+```
