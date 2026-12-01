@@ -2,7 +2,7 @@ import { LogoIcon } from "../../../assets/svg";
 import { ContainerProps } from "../../../components/containers";
 
 export default function LogoAndTitle() {
-    const title = "Color Conquerer";
+    const title = "Color Conqueror";
 
     return (
         <Logo>

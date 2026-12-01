@@ -67,7 +67,7 @@ def main(force_nginx_restart=False):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Launch Color Conquerer servers.")
+    parser = argparse.ArgumentParser(description="Launch Color Conqueror servers.")
     parser.add_argument(
         "--force",
         action="store_true",

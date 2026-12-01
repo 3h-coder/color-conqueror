@@ -170,7 +170,7 @@ You may now connect to the server in pgAdmin4, see the default postgres database
 ### Getting the production version through git
 
 - First, make sure that you have [set an access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token) over on github.
-- Clone your repo where you want it to be. I went for srv/color-conquerer -> `sudo git clone https://<YOUR_GITHUB_USERNAME>:<YOUR_TOKEN>@github.com/<YOUR_GITHUB_USERNAME>/<REPO_NAME>.git`
+- Clone your repo where you want it to be. I went for srv/color-conqueror -> `sudo git clone https://<YOUR_GITHUB_USERNAME>:<YOUR_TOKEN>@github.com/<YOUR_GITHUB_USERNAME>/<REPO_NAME>.git`
 - For a stable production version, please checkout on the latest tag (or a tag at least) : 
 
 ### Environment variable setup
@@ -182,9 +182,9 @@ Currently, the launch script is expected to read environment variables from `/et
 
 
 Do not forget to set the following environment variables :
-- **COLOR_CONQUERER_LOGS_PATH** : Where the logs directory for the app is located on the machine (recommended path -> `/var/log/myapp/`)
+- **COLOR_CONQUEROR_LOGS_PATH** : Where the logs directory for the app is located on the machine (recommended path -> `/var/log/myapp/`)
   - Do not forget that logs require write permission -> `sudo chown youruser:youruser /var/log/myapp`
-- **COLOR_CONQUERER_CONFIG_PATH** : Where the json config file for the app is located on the machine (recommended path -> `/etc/myapp/config.json`)
+- **COLOR_CONQUEROR_CONFIG_PATH** : Where the json config file for the app is located on the machine (recommended path -> `/etc/myapp/config.json`)
 
 ### Launching the app
 

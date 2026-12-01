@@ -29,5 +29,5 @@ class EnvironmentVariable(StrEnum):
     Should be set in the machine's environment to configure the application.
     """
 
-    LOGS_PATH = "COLOR_CONQUERER_LOGS_PATH"
-    CONFIG_PATH = "COLOR_CONQUERER_CONFIG_PATH"
+    LOGS_PATH = "COLOR_CONQUEROR_LOGS_PATH"
+    CONFIG_PATH = "COLOR_CONQUEROR_CONFIG_PATH"

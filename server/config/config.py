@@ -38,7 +38,7 @@ _default_config = {
     RequiredVariable.DEBUG.name: True,
     # The front-end server
     RequiredVariable.CORS_ALLOWED_ORIGINS.name: [
-        "https://colorconquerer.com",
+        "https://colorconqueror.com",
         "http://localhost:5173",
     ],
     RequiredVariable.APP_SECRET_KEY.name: f"{uuid.uuid4()}",

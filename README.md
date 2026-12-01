@@ -9,7 +9,7 @@
 ![Vite](https://img.shields.io/badge/PostgreSQL-17.5-purple.svg)
 
 
-# Project color conquerer
+# Project Color Conqueror
 
 Simple online turn based board game where you need to defeat the opponent by damaging their master cell with the help of your own minion cells.
 
@@ -43,7 +43,7 @@ Currently licensed under the Creative Commons Attribution-NonCommercial 4.0 lice
 
 # How to play
 
-Go to the official website at [colorconquerer.com](https://colorconquerer.com).
+Go to the official website at [colorconqueror.com](https://colorconqueror.com).
 You have two ways to play:
 - **Play vs AI**: Instantly start a match against the computer.
 - **Play**: Enter the matchmaking queue to play against another person.
